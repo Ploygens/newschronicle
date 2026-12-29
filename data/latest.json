@@ -1,0 +1,27 @@
+{
+  "date": "December 29, 2026",
+  "headline": "Global Peace Talks Shift as New Ceasefire Framework Takes Shape",
+  "subheadline": "Diplomats work through last-minute drafts amid fresh humanitarian corridors and security guarantees.",
+  "lead_story": {
+    "title": "Negotiators unveil phased ceasefire plan; aid routes expand despite lingering obstacles",
+    "summary": "Representatives from multiple governments presented a phased ceasefire framework late today, linking initial pauses in hostilities to verifiable security arrangements and expanded humanitarian access. Aid groups reported early improvements in delivery windows, while both sides signaled readiness to continue talks through the New Year.",
+    "category": "World"
+  },
+  "briefs": [
+    {
+      "title": "Cloud outages prompt new reliability commitments from major providers",
+      "summary": "Following a wave of intermittent service disruptions, leading cloud vendors agreed to publish clearer uptime metrics and incident response timelines. Regulators said the changes aim to reduce cascading failures and improve customer transparency.",
+      "category": "Tech"
+    },
+    {
+      "title": "Markets rally as consumer confidence steadies into year-end",
+      "summary": "Equities rose and bond yields eased as surveys suggested stable spending and less pressure from higher borrowing costs. Analysts cautioned that holiday data may not fully reflect early 2027 demand trends.",
+      "category": "Business"
+    },
+    {
+      "title": "Satellite observations refine estimates of coastal erosion hotspots",
+      "summary": "A new analysis combining radar imaging and shoreline surveys identified accelerating erosion along several low-lying stretches. Researchers say the results could improve targeting for protective infrastructure and habitat restoration.",
+      "category": "Science"
+    }
+  ]
+}
