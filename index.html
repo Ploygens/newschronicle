@@ -48,6 +48,21 @@
       color: var(--muted);
       margin-top: 8px;
     }
+    .archive-bar {
+      margin-top: 12px;
+      font-family: Arial, sans-serif;
+      font-size: 0.85rem;
+    }
+    .archive-bar select {
+      font-family: Arial, sans-serif;
+      font-size: 0.85rem;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 3px;
+      margin-left: 6px;
+    }
     .headline {
       font-size: 2rem;
       line-height: 1.2;
@@ -139,6 +154,10 @@
     <header>
       <div class="masthead">NewsChronicle</div>
       <div class="date-bar" id="edition-date">Loading edition…</div>
+      <div class="archive-bar" id="archive-bar" style="display:none;">
+        <label for="edition-select">Edition:</label>
+        <select id="edition-select"></select>
+      </div>
     </header>
 
     <main id="content">
@@ -151,50 +170,56 @@
   </div>
 
   <script>
-    async function loadEdition() {
+    function renderEdition(data) {
+      const dateEl = document.getElementById("edition-date");
+      const contentEl = document.getElementById("content");
+
+      dateEl.textContent = data.date || "Daily Edition";
+
+      const leadImageHtml = data.lead_story?.image_url
+        ? `<img class="lead-image" src="${data.lead_story.image_url}" alt="${data.lead_story.title || "Lead story illustration"}" loading="lazy" onerror="this.style.display='none'" />`
+        : "";
+
+      const leadLinkHtml = data.lead_story?.url
+        ? `<a class="source-link" href="${data.lead_story.url}" target="_blank" rel="noopener noreferrer">Read full story &rarr;</a>`
+        : "";
+
+      const briefsHtml = (data.briefs || []).map(b => `
+        <article class="brief-card">
+          <div>
+            <span class="category">${b.category || "News"}</span>
+            <h3>${b.title || ""}</h3>
+            <p>${b.summary || ""}</p>
+          </div>
+          ${b.url ? `<a class="source-link" href="${b.url}" target="_blank" rel="noopener noreferrer">Read source &rarr;</a>` : ""}
+        </article>
+      `).join("");
+
+      contentEl.innerHTML = `
+        <h1 class="headline">${data.headline || ""}</h1>
+        <p class="subheadline">${data.subheadline || ""}</p>
+        <section class="lead-story">
+          <span class="category">${data.lead_story?.category || "Lead Story"}</span>
+          <h2>${data.lead_story?.title || ""}</h2>
+          ${leadImageHtml}
+          <p>${data.lead_story?.summary || ""}</p>
+          ${leadLinkHtml}
+        </section>
+        <section class="briefs-grid">
+          ${briefsHtml}
+        </section>
+      `;
+    }
+
+    async function loadEdition(path = "data/latest.json") {
       const dateEl = document.getElementById("edition-date");
       const contentEl = document.getElementById("content");
 
       try {
-        const res = await fetch("data/latest.json?t=" + Date.now());
+        const res = await fetch(path + "?t=" + Date.now());
         if (!res.ok) throw new Error("No edition found yet.");
         const data = await res.json();
-
-        dateEl.textContent = data.date || "Daily Edition";
-
-        const leadImageHtml = data.lead_story?.image_url
-          ? `<img class="lead-image" src="${data.lead_story.image_url}" alt="${data.lead_story.title || "Lead story illustration"}" loading="lazy" onerror="this.style.display='none'" />`
-          : "";
-
-        const leadLinkHtml = data.lead_story?.url
-          ? `<a class="source-link" href="${data.lead_story.url}" target="_blank" rel="noopener noreferrer">Read full story &rarr;</a>`
-          : "";
-
-        const briefsHtml = (data.briefs || []).map(b => `
-          <article class="brief-card">
-            <div>
-              <span class="category">${b.category || "News"}</span>
-              <h3>${b.title || ""}</h3>
-              <p>${b.summary || ""}</p>
-            </div>
-            ${b.url ? `<a class="source-link" href="${b.url}" target="_blank" rel="noopener noreferrer">Read source &rarr;</a>` : ""}
-          </article>
-        `).join("");
-
-        contentEl.innerHTML = `
-          <h1 class="headline">${data.headline || ""}</h1>
-          <p class="subheadline">${data.subheadline || ""}</p>
-          <section class="lead-story">
-            <span class="category">${data.lead_story?.category || "Lead Story"}</span>
-            <h2>${data.lead_story?.title || ""}</h2>
-            ${leadImageHtml}
-            <p>${data.lead_story?.summary || ""}</p>
-            ${leadLinkHtml}
-          </section>
-          <section class="briefs-grid">
-            ${briefsHtml}
-          </section>
-        `;
+        renderEdition(data);
       } catch (err) {
         dateEl.textContent = "Awaiting First Print";
         contentEl.innerHTML = `
@@ -205,7 +230,29 @@
       }
     }
 
+    async function loadArchiveMenu() {
+      const bar = document.getElementById("archive-bar");
+      const select = document.getElementById("edition-select");
+      try {
+        const res = await fetch("data/archive.json?t=" + Date.now());
+        if (!res.ok) return;
+        const list = await res.json();
+        if (!Array.isArray(list) || list.length === 0) return;
+
+        select.innerHTML = list
+          .map(item => `<option value="${item.file}">${item.label} — ${item.date}</option>`)
+          .join("");
+
+        select.addEventListener("change", (e) => {
+          loadEdition(e.target.value);
+        });
+
+        bar.style.display = "block";
+      } catch (_) {}
+    }
+
     loadEdition();
+    loadArchiveMenu();
   </script>
 </body>
 </html>
