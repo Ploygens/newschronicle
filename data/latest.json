@@ -1,28 +1,32 @@
 {
   "date": "December 29, 2026",
-  "headline": "Global Peace Talks Shift as New Ceasefire Framework Takes Shape",
-  "subheadline": "Diplomats work through last-minute drafts amid fresh humanitarian corridors and security guarantees.",
+  "headline": "Democrats push war powers measure after Trump strikes on Cuba",
+  "subheadline": "Lawmakers demand clearer justification and signal possible funding limits",
   "lead_story": {
-    "title": "Negotiators unveil phased ceasefire plan; aid routes expand despite lingering obstacles",
-    "summary": "Representatives from multiple governments presented a phased ceasefire framework late today, linking initial pauses in hostilities to verifiable security arrangements and expanded humanitarian access. Aid groups reported early improvements in delivery windows, while both sides signaled readiness to continue talks through the New Year.",
+    "title": "Democrats push war powers measure after Trump's strikes on Cuba",
+    "summary": "Top Democrats say they are dissatisfied with the Trump administration's justification for the strikes and have threatened to curb military funding. The move follows renewed debate over whether Congress should tighten war powers.",
     "category": "World",
-    "image_url": "https://image.pollinations.ai/prompt/Editorial%20newspaper%20photojournalism%20illustration%20for%20World%20news%20story%3A%20Negotiators%20unveil%20phased%20ceasefire%20plan%3B%20aid%20routes%20expand%20despite%20lingering%20obstacles%2C%20clean%20composition%2C%20dramatic%20natural%20lighting%2C%20high%20contrast%2C%20no%20text?width=1200&height=630&nologo=true"
+    "url": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
+    "image_url": "https://image.pollinations.ai/prompt/Editorial%20newspaper%20photojournalism%20illustration%20for%20World%20news%20story%3A%20Democrats%20push%20war%20powers%20measure%20after%20Trump%27s%20strikes%20on%20Cuba%2C%20clean%20composition%2C%20dramatic%20natural%20lighting%2C%20high%20contrast%2C%20no%20text?width=1200&height=630&nologo=true"
   },
   "briefs": [
     {
-      "title": "Cloud outages prompt new reliability commitments from major providers",
-      "summary": "Following a wave of intermittent service disruptions, leading cloud vendors agreed to publish clearer uptime metrics and incident response timelines. Regulators said the changes aim to reduce cascading failures and improve customer transparency.",
-      "category": "Tech"
+      "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+      "summary": "Singapore has become the first country to charge Megaspeed amid scrutiny over alleged chip smuggling. Reporting also notes the case involves an ex-executive's affair with Nvidia chief Jensen Huang.",
+      "category": "Tech",
+      "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss"
     },
     {
-      "title": "Markets rally as consumer confidence steadies into year-end",
-      "summary": "Equities rose and bond yields eased as surveys suggested stable spending and less pressure from higher borrowing costs. Analysts cautioned that holiday data may not fully reflect early 2027 demand trends.",
-      "category": "Business"
+      "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+      "summary": "Donald Trump said he would not sign legislation that would impose tight limits on AI chip exports. He argued it could harm relations with China, while allowing the bill to proceed without his signature.",
+      "category": "Business",
+      "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss"
     },
     {
-      "title": "Satellite observations refine estimates of coastal erosion hotspots",
-      "summary": "A new analysis combining radar imaging and shoreline surveys identified accelerating erosion along several low-lying stretches. Researchers say the results could improve targeting for protective infrastructure and habitat restoration.",
-      "category": "Science"
+      "title": "US northeast braces for another powerful winter storm",
+      "summary": "The US northeast is preparing for another powerful nor'easter with major cities facing flood watches. The forecast points to widespread impacts as the storm moves through the region.",
+      "category": "Science",
+      "url": "https://www.bbc.co.uk/news/articles/c3x22jev7rpqo?at_medium=RSS&at_campaign=rss"
     }
   ]
 }
