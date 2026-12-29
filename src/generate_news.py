@@ -1,5 +1,6 @@
 import json
 import os
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
@@ -18,6 +19,17 @@ def build_prompt(today_str: str) -> str:
         f'{{"title": "...", "summary": "1-2 sentences", "category": "Business"}}, '
         f'{{"title": "...", "summary": "1-2 sentences", "category": "Science"}}]}}'
     )
+
+
+def build_lead_image_url(lead_story: dict) -> str:
+    title = lead_story.get("title", "global news editorial")
+    category = lead_story.get("category", "World")
+    image_prompt = (
+        f"Editorial newspaper photojournalism illustration for {category} news story: "
+        f"{title}, clean composition, dramatic natural lighting, high contrast, no text"
+    )
+    encoded_prompt = urllib.parse.quote(image_prompt)
+    return f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=1200&height=630&nologo=true"
 
 
 def fetch_ai_edition(today_str: str) -> dict:
@@ -48,7 +60,11 @@ def fetch_ai_edition(today_str: str) -> dict:
     if content.startswith("```"):
         content = content.strip("`").replace("json", "", 1).strip()
 
-    return json.loads(content)
+    edition = json.loads(content)
+    if "lead_story" in edition and isinstance(edition["lead_story"], dict):
+        edition["lead_story"]["image_url"] = build_lead_image_url(edition["lead_story"])
+
+    return edition
 
 
 def save_edition(edition: dict, path: str = "data/latest.json") -> None:
