@@ -48,15 +48,31 @@ def fetch_live_headlines(limit_per_category: int = 3) -> list[dict]:
 def build_prompt(today_str: str, live_headlines: list[dict]) -> str:
     headlines_text = json.dumps(live_headlines, ensure_ascii=False)
     return (
-        f"You are the editor-in-chief of NewsChronicle, a crisp daily digital newspaper. "
-        f"Using ONLY the real-time headlines provided below, compile today's front-page edition for {today_str} "
-        f"as valid JSON only (no markdown fences) with this exact structure:\n"
-        f'{{"date": "{today_str}", "headline": "Main title summarizing the top story", '
-        f'"subheadline": "Short deck", '
-        f'"lead_story": {{"title": "...", "summary": "2-3 sentences", "category": "World", "url": "source url"}}, '
-        f'"briefs": [{{"title": "...", "summary": "1-2 sentences", "category": "Tech", "url": "source url"}}, '
-        f'{{"title": "...", "summary": "1-2 sentences", "category": "Business", "url": "source url"}}, '
-        f'{{"title": "...", "summary": "1-2 sentences", "category": "Science", "url": "source url"}}]}}\n\n'
+        f"You are the Editor-in-Chief and Senior Analyst of NewsChronicle (blog.ploygen.com), "
+        f"an authoritative digital newspaper focused on delivering deep, original journalism. "
+        f"Using ONLY the real-time headlines provided below as your factual grounding, compile today's "
+        f"front-page edition for {today_str} as valid JSON only (no markdown fences) with this exact structure:\n"
+        f'{{"date": "{today_str}", '
+        f'"headline": "Compelling main headline summarizing the top story", '
+        f'"subheadline": "Analytical one-sentence deck explaining the broader significance", '
+        f'"lead_story": {{'
+        f'"title": "...", '
+        f'"category": "World", '
+        f'"author": "NewsChronicle Editorial Desk", '
+        f'"read_time": "4 min read", '
+        f'"summary": "2-sentence executive summary for previews", '
+        f'"key_takeaways": ["Point 1", "Point 2", "Point 3"], '
+        f'"body_paragraphs": ["Paragraph 1 (context & what happened)", "Paragraph 2 (deeper background)", "Paragraph 3 (implications for citizens/markets/policy)", "Paragraph 4 (what to watch next)"], '
+        f'"why_it_matters": "3-4 sentences of original analytical perspective on the broader impact", '
+        f'"editorial_note": "2 sentences offering a balanced takeaway for readers", '
+        f'"url": "source url"}}, '
+        f'"briefs": ['
+        f'{{"title": "...", "summary": "3-4 informative sentences adding context", "category": "Tech", "url": "source url"}}, '
+        f'{{"title": "...", "summary": "3-4 informative sentences adding context", "category": "Business", "url": "source url"}}, '
+        f'{{"title": "...", "summary": "3-4 informative sentences adding context", "category": "Science", "url": "source url"}}'
+        f']}}\n\n'
+        f"Ensure the lead story body paragraphs are rich, well-written, original analysis (roughly 500-700 words total) "
+        f"that strictly avoids inventing fake facts beyond the headlines below.\n\n"
         f"Real-time headlines:\n{headlines_text}"
     )
 
@@ -76,10 +92,13 @@ def fetch_ai_edition(today_str: str, live_headlines: list[dict]) -> dict:
     payload = {
         "model": "openai",
         "messages": [
-            {"role": "system", "content": "Return only raw, valid JSON. Do not invent news facts."},
+            {
+                "role": "system",
+                "content": "Return only raw, valid JSON. Write thorough, AdSense-quality original editorial analysis without inventing fake facts.",
+            },
             {"role": "user", "content": build_prompt(today_str, live_headlines)},
         ],
-        "temperature": 0.4,
+        "temperature": 0.5,
     }
 
     headers = {"Content-Type": "application/json"}
@@ -93,7 +112,7 @@ def fetch_ai_edition(today_str: str, live_headlines: list[dict]) -> dict:
         method="POST",
     )
 
-    with urllib.request.urlopen(req, timeout=60) as response:
+    with urllib.request.urlopen(req, timeout=90) as response:
         result = json.loads(response.read().decode("utf-8"))
 
     content = result["choices"][0]["message"]["content"].strip()
