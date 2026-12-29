@@ -97,10 +97,25 @@
     .brief-card {
       border-top: 2px solid var(--ink);
       padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .brief-card h3 {
       font-size: 1.1rem;
       margin-bottom: 6px;
+    }
+    .source-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-family: Arial, sans-serif;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .source-link:hover {
+      text-decoration: underline;
     }
     .status {
       text-align: center;
@@ -151,11 +166,18 @@
           ? `<img class="lead-image" src="${data.lead_story.image_url}" alt="${data.lead_story.title || "Lead story illustration"}" loading="lazy" onerror="this.style.display='none'" />`
           : "";
 
+        const leadLinkHtml = data.lead_story?.url
+          ? `<a class="source-link" href="${data.lead_story.url}" target="_blank" rel="noopener noreferrer">Read full story &rarr;</a>`
+          : "";
+
         const briefsHtml = (data.briefs || []).map(b => `
           <article class="brief-card">
-            <span class="category">${b.category || "News"}</span>
-            <h3>${b.title || ""}</h3>
-            <p>${b.summary || ""}</p>
+            <div>
+              <span class="category">${b.category || "News"}</span>
+              <h3>${b.title || ""}</h3>
+              <p>${b.summary || ""}</p>
+            </div>
+            ${b.url ? `<a class="source-link" href="${b.url}" target="_blank" rel="noopener noreferrer">Read source &rarr;</a>` : ""}
           </article>
         `).join("");
 
@@ -167,6 +189,7 @@
             <h2>${data.lead_story?.title || ""}</h2>
             ${leadImageHtml}
             <p>${data.lead_story?.summary || ""}</p>
+            ${leadLinkHtml}
           </section>
           <section class="briefs-grid">
             ${briefsHtml}
