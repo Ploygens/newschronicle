@@ -2,22 +2,62 @@ import json
 import os
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 POLLINATIONS_API_KEY = os.environ.get("POLLINATIONS_API_KEY", "")
 API_URL = "https://gen.pollinations.ai/v1/chat/completions"
 
+RSS_FEEDS = {
+    "World": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "Tech": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+    "Business": "https://feeds.bbci.co.uk/news/business/rss.xml",
+    "Science": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+}
 
-def build_prompt(today_str: str) -> str:
+
+def fetch_live_headlines(limit_per_category: int = 3) -> list[dict]:
+    headlines = []
+    headers = {"User-Agent": "NewsChronicleBot/1.0"}
+
+    for category, url in RSS_FEEDS.items():
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                xml_data = resp.read()
+            root = ET.fromstring(xml_data)
+            for item in root.findall(".//item")[:limit_per_category]:
+                title = (item.findtext("title") or "").strip()
+                desc = (item.findtext("description") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                if title:
+                    headlines.append(
+                        {
+                            "category": category,
+                            "title": title,
+                            "description": desc,
+                            "url": link,
+                        }
+                    )
+        except Exception as err:
+            print(f"Warning: Could not fetch {category} feed: {err}")
+
+    return headlines
+
+
+def build_prompt(today_str: str, live_headlines: list[dict]) -> str:
+    headlines_text = json.dumps(live_headlines, ensure_ascii=False)
     return (
         f"You are the editor-in-chief of NewsChronicle, a crisp daily digital newspaper. "
-        f"Generate today's front-page edition for {today_str} as valid JSON only (no markdown fences) "
-        f"with this exact structure:\n"
-        f'{{"date": "{today_str}", "headline": "Main title", "subheadline": "Short deck", '
-        f'"lead_story": {{"title": "...", "summary": "2-3 sentences", "category": "World"}}, '
-        f'"briefs": [{{"title": "...", "summary": "1-2 sentences", "category": "Tech"}}, '
-        f'{{"title": "...", "summary": "1-2 sentences", "category": "Business"}}, '
-        f'{{"title": "...", "summary": "1-2 sentences", "category": "Science"}}]}}'
+        f"Using ONLY the real-time headlines provided below, compile today's front-page edition for {today_str} "
+        f"as valid JSON only (no markdown fences) with this exact structure:\n"
+        f'{{"date": "{today_str}", "headline": "Main title summarizing the top story", '
+        f'"subheadline": "Short deck", '
+        f'"lead_story": {{"title": "...", "summary": "2-3 sentences", "category": "World", "url": "source url"}}, '
+        f'"briefs": [{{"title": "...", "summary": "1-2 sentences", "category": "Tech", "url": "source url"}}, '
+        f'{{"title": "...", "summary": "1-2 sentences", "category": "Business", "url": "source url"}}, '
+        f'{{"title": "...", "summary": "1-2 sentences", "category": "Science", "url": "source url"}}]}}\n\n'
+        f"Real-time headlines:\n{headlines_text}"
     )
 
 
@@ -32,14 +72,14 @@ def build_lead_image_url(lead_story: dict) -> str:
     return f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=1200&height=630&nologo=true"
 
 
-def fetch_ai_edition(today_str: str) -> dict:
+def fetch_ai_edition(today_str: str, live_headlines: list[dict]) -> dict:
     payload = {
         "model": "openai",
         "messages": [
-            {"role": "system", "content": "Return only raw, valid JSON."},
-            {"role": "user", "content": build_prompt(today_str)},
+            {"role": "system", "content": "Return only raw, valid JSON. Do not invent news facts."},
+            {"role": "user", "content": build_prompt(today_str, live_headlines)},
         ],
-        "temperature": 0.7,
+        "temperature": 0.4,
     }
 
     headers = {"Content-Type": "application/json"}
@@ -76,7 +116,9 @@ def save_edition(edition: dict, path: str = "data/latest.json") -> None:
 
 def main() -> None:
     today_str = datetime.now(timezone.utc).strftime("%B %d, %Y")
-    edition = fetch_ai_edition(today_str)
+    live_headlines = fetch_live_headlines()
+    print(f"Fetched {len(live_headlines)} live headlines.")
+    edition = fetch_ai_edition(today_str, live_headlines)
     save_edition(edition)
 
 
