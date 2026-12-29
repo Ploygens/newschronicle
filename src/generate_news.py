@@ -16,6 +16,13 @@ RSS_FEEDS = {
     "Science": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
 }
 
+CATEGORY_SCENES = {
+    "World": "architectural exterior of a parliament building at dusk, wide shot, overcast sky, documentary photography, no people's faces, no text",
+    "Tech": "macro studio photograph of illuminated fiber optic cables and silicon circuit board, shallow depth of field, no text",
+    "Business": "aerial photograph of container ships at a modern port terminal at sunrise, crisp documentary style, no text",
+    "Science": "research laboratory glassware and coastal monitoring buoys in calm ocean water, natural daylight, no text",
+}
+
 
 def fetch_live_headlines(limit_per_category: int = 3) -> list[dict]:
     headlines = []
@@ -62,6 +69,7 @@ def build_prompt(today_str: str, live_headlines: list[dict]) -> str:
         f'"author": "NewsChronicle Editorial Desk", '
         f'"read_time": "4 min read", '
         f'"summary": "2-sentence executive summary for previews", '
+        f'"image_prompt": "15-25 word concrete visual scene depicting the story setting and objects without names, logos, or text", '
         f'"key_takeaways": ["Point 1", "Point 2", "Point 3"], '
         f'"body_paragraphs": ["Paragraph 1 (context & what happened)", "Paragraph 2 (deeper background)", "Paragraph 3 (implications for citizens/markets/policy)", "Paragraph 4 (what to watch next)"], '
         f'"why_it_matters": "3-4 sentences of original analytical perspective on the broader impact", '
@@ -79,17 +87,37 @@ def build_prompt(today_str: str, live_headlines: list[dict]) -> str:
 
 
 def build_lead_image_url(lead_story: dict) -> str:
-    title = lead_story.get("title", "global news editorial")
     category = lead_story.get("category", "World")
-    image_prompt = (
-        f"Editorial newspaper photojournalism illustration for {category} news story: "
-        f"{title}, clean composition, dramatic natural lighting, high contrast, no text"
-    )
-    encoded_prompt = urllib.parse.quote(image_prompt)
-    return f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=1200&height=630&nologo=true"
+    custom_scene = (lead_story.get("image_prompt") or "").strip()
+    scene = custom_scene or CATEGORY_SCENES.get(category, CATEGORY_SCENES["World"])
+    prompt = f"{scene}, photorealistic editorial photography, no watermark, no logo, no text"
+    encoded = urllib.parse.quote(prompt)
+    return f"https://image.pollinations.ai/prompt/{encoded}?width=1200&height=630&nologo=true&nofeed=true"
 
 
-def fetch_ai_edition(today_str: str, live_headlines: list[dict]) -> dict:
+def verify_and_localize_image(image_url: str, date_slug: str) -> str:
+    """Download image during GitHub Actions; return local repo path only if valid."""
+    if not image_url.startswith("https://"):
+        return ""
+    try:
+        req = urllib.request.Request(image_url, headers={"User-Agent": "NewsChronicleBot/1.0"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            ctype = (resp.headers.get("Content-Type") or "").lower()
+            data = resp.read()
+        if not ctype.startswith("image/") or len(data) < 15_000:
+            return ""
+        os.makedirs("assets", exist_ok=True)
+        ext = "png" if "png" in ctype else "jpg"
+        out_path = f"assets/lead-{date_slug}.{ext}"
+        with open(out_path, "wb") as f:
+            f.write(data)
+        return out_path
+    except Exception as err:
+        print(f"Warning: Image verification failed: {err}")
+        return ""
+
+
+def fetch_ai_edition(today_str: str, date_slug: str, live_headlines: list[dict]) -> dict:
     payload = {
         "model": "openai",
         "messages": [
@@ -121,8 +149,11 @@ def fetch_ai_edition(today_str: str, live_headlines: list[dict]) -> dict:
         content = content.strip("`").replace("json", "", 1).strip()
 
     edition = json.loads(content)
+    edition["date_slug"] = date_slug
     if "lead_story" in edition and isinstance(edition["lead_story"], dict):
-        edition["lead_story"]["image_url"] = build_lead_image_url(edition["lead_story"])
+        remote_url = build_lead_image_url(edition["lead_story"])
+        local_path = verify_and_localize_image(remote_url, date_slug)
+        edition["lead_story"]["image_url"] = local_path
 
     return edition
 
@@ -141,11 +172,18 @@ def render_archive_html(edition: dict, date_slug: str) -> str:
     canonical = f"[https://blog.ploygen.com/archive/](https://blog.ploygen.com/archive/){date_slug}.html"
 
     img_url = lead.get("image_url") or ""
+    if img_url.startswith("assets/"):
+        img_src = f"../{img_url}"
+    elif img_url.startswith("https://"):
+        img_src = img_url
+    else:
+        img_src = ""
+
     img_html = (
-        f'<img src="{esc(img_url)}" alt="{lead_title}" '
+        f'<img src="{esc(img_src)}" alt="{lead_title}" '
         f'style="width:100%;max-height:440px;object-fit:cover;margin:16px 0;" '
         f'onerror="this.style.display=\'none\'" />'
-        if img_url.startswith("https://")
+        if img_src
         else ""
     )
 
@@ -324,7 +362,7 @@ def main() -> None:
     date_slug = now_utc.strftime("%Y-%m-%d")
     live_headlines = fetch_live_headlines()
     print(f"Fetched {len(live_headlines)} live headlines.")
-    edition = fetch_ai_edition(today_str, live_headlines)
+    edition = fetch_ai_edition(today_str, date_slug, live_headlines)
     save_edition(edition, date_slug)
 
 
