@@ -66,6 +66,15 @@
       padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
     }
+    .lead-image {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      margin: 12px 0 16px;
+      display: block;
+      background: #eceae4;
+    }
     .category {
       font-family: Arial, sans-serif;
       font-size: 0.75rem;
@@ -138,6 +147,10 @@
 
         dateEl.textContent = data.date || "Daily Edition";
 
+        const leadImageHtml = data.lead_story?.image_url
+          ? `<img class="lead-image" src="${data.lead_story.image_url}" alt="${data.lead_story.title || "Lead story illustration"}" loading="lazy" onerror="this.style.display='none'" />`
+          : "";
+
         const briefsHtml = (data.briefs || []).map(b => `
           <article class="brief-card">
             <span class="category">${b.category || "News"}</span>
@@ -152,6 +165,7 @@
           <section class="lead-story">
             <span class="category">${data.lead_story?.category || "Lead Story"}</span>
             <h2>${data.lead_story?.title || ""}</h2>
+            ${leadImageHtml}
             <p>${data.lead_story?.summary || ""}</p>
           </section>
           <section class="briefs-grid">
