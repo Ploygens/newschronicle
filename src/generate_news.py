@@ -1,3 +1,4 @@
+import html as html_lib
 import json
 import os
 import urllib.parse
@@ -126,8 +127,154 @@ def fetch_ai_edition(today_str: str, live_headlines: list[dict]) -> dict:
     return edition
 
 
+def render_archive_html(edition: dict, date_slug: str) -> str:
+    esc = html_lib.escape
+    lead = edition.get("lead_story") or {}
+    title = esc(edition.get("headline") or lead.get("title") or f"NewsChronicle {date_slug}")
+    subheadline = esc(edition.get("subheadline") or "")
+    date_label = esc(edition.get("date") or date_slug)
+    category = esc(lead.get("category") or "Lead Analysis")
+    lead_title = esc(lead.get("title") or title)
+    author = esc(lead.get("author") or "NewsChronicle Editorial Desk")
+    read_time = esc(lead.get("read_time") or "4 min read")
+    meta_desc = esc((lead.get("summary") or subheadline or title)[:160])
+    canonical = f"[https://blog.ploygen.com/archive/](https://blog.ploygen.com/archive/){date_slug}.html"
+
+    img_url = lead.get("image_url") or ""
+    img_html = (
+        f'<img src="{esc(img_url)}" alt="{lead_title}" '
+        f'style="width:100%;max-height:440px;object-fit:cover;margin:16px 0;" '
+        f'onerror="this.style.display=\'none\'" />'
+        if img_url.startswith("https://")
+        else ""
+    )
+
+    takeaways = lead.get("key_takeaways") or []
+    takeaways_html = (
+        "<h2>Key Takeaways</h2><ul>"
+        + "".join(f"<li>{esc(str(t))}</li>" for t in takeaways)
+        + "</ul>"
+        if takeaways
+        else ""
+    )
+
+    paragraphs = lead.get("body_paragraphs") or ([lead.get("summary")] if lead.get("summary") else [])
+    body_html = "".join(f"<p>{esc(str(p))}</p>" for p in paragraphs if p)
+
+    why_html = (
+        f"<h2>Why It Matters</h2><p>{esc(lead['why_it_matters'])}</p>"
+        if lead.get("why_it_matters")
+        else ""
+    )
+    note_html = (
+        f"<p><em>Editorial Note: {esc(lead['editorial_note'])}</em></p>"
+        if lead.get("editorial_note")
+        else ""
+    )
+    source_url = lead.get("url") or ""
+    source_html = (
+        f'<p><a href="{esc(source_url)}" rel="noopener noreferrer">Verify original source &rarr;</a></p>'
+        if source_url.startswith("https://")
+        else ""
+    )
+
+    briefs_items = []
+    for b in edition.get("briefs") or []:
+        b_cat = esc(b.get("category") or "News")
+        b_title = esc(b.get("title") or "")
+        b_sum = esc(b.get("summary") or "")
+        b_url = b.get("url") or ""
+        b_link = (
+            f' <a href="{esc(b_url)}" rel="noopener noreferrer">Source &rarr;</a>'
+            if b_url.startswith("https://")
+            else ""
+        )
+        briefs_items.append(f"<li><strong>[{b_cat}] {b_title}:</strong> {b_sum}{b_link}</li>")
+    briefs_html = "<h2>Global Briefings</h2><ul>" + "".join(briefs_items) + "</ul>" if briefs_items else ""
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title} — NewsChronicle</title>
+  <meta name="description" content="{meta_desc}" />
+  <link rel="canonical" href="{canonical}" />
+  <style>
+    body {{ font-family: Georgia, serif; max-width: 860px; margin: 32px auto; padding: 0 20px; line-height: 1.75; color: #1a1a1a; background: #f8f7f4; }}
+    article {{ background: #fff; border: 1px solid #d8d4cc; padding: 32px; }}
+    nav {{ font-family: Arial, sans-serif; font-size: 0.9rem; margin-bottom: 20px; }}
+    a {{ color: #8b0000; }}
+    .meta {{ font-family: Arial, sans-serif; font-size: 0.85rem; color: #555; margin-bottom: 16px; }}
+    h1 {{ font-size: 2rem; line-height: 1.25; margin-bottom: 8px; }}
+    h2 {{ font-size: 1.2rem; margin-top: 24px; margin-bottom: 8px; }}
+    p, li {{ margin-bottom: 12px; }}
+    footer {{ margin-top: 28px; padding-top: 14px; border-top: 1px solid #d8d4cc; font-family: Arial, sans-serif; font-size: 0.82rem; }}
+  </style>
+</head>
+<body>
+  <article>
+    <nav><a href="../index.html">&larr; Latest Edition</a> | <a href="../about.html">About</a> | <a href="../editorial-policy.html">Editorial Policy</a> | <a href="../privacy.html">Privacy</a> | <a href="../contact.html">Contact</a></nav>
+    <div class="meta">{category} &bull; {date_label} &bull; {author} &bull; {read_time}</div>
+    <h1>{title}</h1>
+    <p><em>{subheadline}</em></p>
+    <h2>{lead_title}</h2>
+    {img_html}
+    {takeaways_html}
+    {body_html}
+    {why_html}
+    {note_html}
+    {source_html}
+    {briefs_html}
+    <footer>
+      <a href="../about.html">About Us</a> &middot;
+      <a href="../editorial-policy.html">Editorial Policy</a> &middot;
+      <a href="../privacy.html">Privacy Policy</a> &middot;
+      <a href="../contact.html">Contact</a>
+    </footer>
+  </article>
+</body>
+</html>
+"""
+
+
+def update_sitemap(archive_index: list[dict], path: str = "sitemap.xml") -> None:
+    urls = [
+        ("[https://blog.ploygen.com/](https://blog.ploygen.com/)", "daily", "1.0"),
+        ("[https://blog.ploygen.com/about.html](https://blog.ploygen.com/about.html)", "monthly", "0.5"),
+        ("[https://blog.ploygen.com/editorial-policy.html](https://blog.ploygen.com/editorial-policy.html)", "monthly", "0.5"),
+        ("[https://blog.ploygen.com/privacy.html](https://blog.ploygen.com/privacy.html)", "monthly", "0.5"),
+        ("[https://blog.ploygen.com/contact.html](https://blog.ploygen.com/contact.html)", "monthly", "0.5"),
+    ]
+    seen = {u[0] for u in urls}
+    for item in archive_index:
+        slug = item.get("date")
+        if not slug:
+            continue
+        loc = f"[https://blog.ploygen.com/archive/](https://blog.ploygen.com/archive/){slug}.html"
+        if loc not in seen:
+            seen.add(loc)
+            urls.append((loc, "never", "0.8"))
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="[http://www.sitemaps.org/schemas/sitemap/0.9](http://www.sitemaps.org/schemas/sitemap/0.9)">',
+    ]
+    for loc, freq, prio in urls:
+        lines.append("  <url>")
+        lines.append(f"    <loc>{html_lib.escape(loc)}</loc>")
+        lines.append(f"    <changefreq>{freq}</changefreq>")
+        lines.append(f"    <priority>{prio}</priority>")
+        lines.append("  </url>")
+    lines.append("</urlset>")
+
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
 def save_edition(edition: dict, date_slug: str) -> None:
     os.makedirs("data/archive", exist_ok=True)
+    os.makedirs("archive", exist_ok=True)
 
     # 1. Save latest edition for the front page
     latest_path = "data/latest.json"
@@ -154,6 +301,7 @@ def save_edition(edition: dict, date_slug: str) -> None:
         "label": edition.get("date", date_slug),
         "headline": edition.get("headline", "Daily Edition"),
         "file": archive_file,
+        "html_file": f"archive/{date_slug}.html",
     }
     archive_index = [item for item in archive_index if item.get("date") != date_slug]
     archive_index.insert(0, entry)
@@ -161,7 +309,13 @@ def save_edition(edition: dict, date_slug: str) -> None:
     with open(index_path, "w", encoding="utf-8") as f:
         json.dump(archive_index, f, indent=2, ensure_ascii=False)
 
-    print(f"Saved latest edition, snapshot {archive_file}, and updated {index_path}")
+    # 4. Render crawlable static archive HTML and refresh sitemap.xml
+    html_path = f"archive/{date_slug}.html"
+    with open(html_path, "w", encoding="utf-8") as f:
+        f.write(render_archive_html(edition, date_slug))
+
+    update_sitemap(archive_index)
+    print(f"Saved latest, {archive_file}, {html_path}, and updated sitemap.xml")
 
 
 def main() -> None:
