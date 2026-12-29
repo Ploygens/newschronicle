@@ -107,19 +107,52 @@ def fetch_ai_edition(today_str: str, live_headlines: list[dict]) -> dict:
     return edition
 
 
-def save_edition(edition: dict, path: str = "data/latest.json") -> None:
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
+def save_edition(edition: dict, date_slug: str) -> None:
+    os.makedirs("data/archive", exist_ok=True)
+
+    # 1. Save latest edition for the front page
+    latest_path = "data/latest.json"
+    with open(latest_path, "w", encoding="utf-8") as f:
         json.dump(edition, f, indent=2, ensure_ascii=False)
-    print(f"Saved new edition to {path}")
+
+    # 2. Save permanent dated snapshot
+    archive_file = f"data/archive/{date_slug}.json"
+    with open(archive_file, "w", encoding="utf-8") as f:
+        json.dump(edition, f, indent=2, ensure_ascii=False)
+
+    # 3. Update archive index (newest first)
+    index_path = "data/archive.json"
+    archive_index = []
+    if os.path.exists(index_path):
+        try:
+            with open(index_path, "r", encoding="utf-8") as f:
+                archive_index = json.load(f)
+        except Exception:
+            archive_index = []
+
+    entry = {
+        "date": date_slug,
+        "label": edition.get("date", date_slug),
+        "headline": edition.get("headline", "Daily Edition"),
+        "file": archive_file,
+    }
+    archive_index = [item for item in archive_index if item.get("date") != date_slug]
+    archive_index.insert(0, entry)
+
+    with open(index_path, "w", encoding="utf-8") as f:
+        json.dump(archive_index, f, indent=2, ensure_ascii=False)
+
+    print(f"Saved latest edition, snapshot {archive_file}, and updated {index_path}")
 
 
 def main() -> None:
-    today_str = datetime.now(timezone.utc).strftime("%B %d, %Y")
+    now_utc = datetime.now(timezone.utc)
+    today_str = now_utc.strftime("%B %d, %Y")
+    date_slug = now_utc.strftime("%Y-%m-%d")
     live_headlines = fetch_live_headlines()
     print(f"Fetched {len(live_headlines)} live headlines.")
     edition = fetch_ai_edition(today_str, live_headlines)
-    save_edition(edition)
+    save_edition(edition, date_slug)
 
 
 if __name__ == "__main__":
