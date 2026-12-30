@@ -1,0 +1,67 @@
+{
+  "date": "December 30, 2026",
+  "headline": "Trump says US talks with Cuba continue ‘on daily basis’ after shipyard strikes",
+  "subheadline": "As Washington urges restraint, uncertainty in Havana underscores how military pressure and diplomacy are being used simultaneously—raising risks for allies and everyday life.",
+  "lead_story": {
+    "title": "Trump says US talks with Cuba ‘on daily basis’ after strikes",
+    "category": "World",
+    "author": "NewsChronicle Editorial Desk",
+    "read_time": "4 min read",
+    "summary": "The US president says Washington is engaging Cuban figures every day after strikes that followed unfolding tensions. The renewed focus on talks, paired with warnings about impatience, signals a tight diplomatic window alongside ongoing security concerns.",
+    "image_prompt": "Evening scene outside a government building with a bulletin board of maps and radio equipment on a desk, a handheld device showing a chat list, city lights reflecting on wet pavement",
+    "key_takeaways": [
+      "US says it is speaking with Cuban figures daily after strikes.",
+      "Washington’s messaging suggests diplomacy is conditional, not open-ended.",
+      "Reactions in Cuba and tensions with European allies highlight a widening diplomatic gap."
+    ],
+    "body_paragraphs": [
+      "US President Donald Trump says the United States is “talking to Cuba on daily basis” following strikes described in reports as involving a Havana shipyard. He adds that US efforts are not without limits, warning that Washington’s patience is “not unlimited,” even as he points to “extremely good talks” involving Marco Rubio with Cuban figures.",
+      "Taken together, the statement frames diplomacy as an operational tool rather than a detour from force. The reporting also indicates that the UN meeting connected to the crisis appeared to create distance between Washington and European allies, suggesting that partners are not uniformly aligned on how quickly escalation should be followed by negotiations—or how much leverage the US has effectively built through the strikes.",
+      "For Cubans, the key effect appears to be uncertainty: reports describe anxiety and fears about what may come next after the strike. That kind of uncertainty can shape everything from public expectations about safety and infrastructure to the political mood around future negotiations. For markets and policy planners, the broader risk is that simultaneous signals—daily talks on one hand, warnings about patience on the other—can compress decision timelines and complicate coordination with allies, increasing the odds of miscalculation.",
+      "What to watch next is the interaction between tempo and tone: whether “daily” diplomacy produces concrete, verifiable outcomes, and whether Washington’s patience language translates into measurable thresholds. In parallel, developments at the European level matter because the reported backlash and resulting distance could influence how quickly allies offer support, mediation, or public backing. Finally, attention should remain on how events in Cuba are communicated to domestic audiences, since fear and uncertainty can harden positions and reduce negotiating flexibility."
+    ],
+    "why_it_matters": "The declaration of daily talks after strikes reflects a strategy that tries to keep diplomacy in motion while maintaining coercive leverage. That approach can work when both sides treat negotiations as a genuine path to de-escalation; it becomes fragile when one side uses “impatience” as a signal that deadlines will be imposed. The reported distancing between the US and European allies adds another layer: if partners feel sidelined or disagree on the sequence of actions, it can limit coordinated responses and increase diplomatic friction. Ultimately, the story is less about a single exchange and more about whether a narrow window can be used to reduce fear and prevent further escalation.",
+    "editorial_note": "Readers should treat the claim of ongoing talks as a sign that negotiation is active—but also as evidence that the window for progress may be constrained. The central question is whether diplomacy can translate tension into measurable steps rather than simply manage the next shock.",
+    "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+    "image_url": "assets/lead-2026-12-30.jpg"
+  },
+  "briefs": [
+    {
+      "title": "Cuba backlash puts distance between US and European allies",
+      "summary": "Reporting suggests that an emergency UN meeting surrounding the crisis did not unify US and European positions. Instead, Cuba-related backlash appears to have widened the gap between Washington and allies. The divergence matters because coalition cohesion often determines how effectively diplomacy can be enforced, resourced, or mediated in multilateral settings.",
+      "category": "World",
+      "url": "https://www.bbc.co.uk/news/videos/cvgll0pk1pzzo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "title": "Cubans tell of anxiety and fears over what could follow US strikes",
+      "summary": "Accounts described by BBC reporting emphasize uncertainty after the US strike on a Havana shipyard. Residents’ focus is on what might happen next—an uncertainty that can shape public sentiment and political expectations. The human dimension of security crises can also affect how quickly diplomacy is accepted domestically, potentially influencing negotiation leverage.",
+      "category": "World",
+      "url": "https://www.bbc.co.uk/news/articles/crx22gw8891wo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "title": "Google says cutting-edge AI code stolen in Christmas hack",
+      "summary": "Google reports that cutting-edge AI code was stolen in a Christmas-time hack, highlighting vulnerabilities surrounding advanced systems. The breach is described as part of a broader wave of cyber-attacks associated with the rise of new AI capabilities. For the public and enterprises, the episode reinforces that AI progress can also attract heightened targeting and that security controls will be tested as systems become more central to operations.",
+      "category": "Tech",
+      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "title": "Indian courts have more than 50 million pending cases - can AI help?",
+      "summary": "BBC coverage raises the question of whether AI can help reduce India’s enormous backlog of pending cases. The story frames this as a practical challenge—unclogging the system and delivering faster outcomes—rather than a purely technical question. It also points to the policy and implementation stakes, because adopting AI in justice systems requires careful attention to reliability, accountability, and fairness.",
+      "category": "Tech",
+      "url": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "title": "Poundstretcher on brink of administration",
+      "summary": "BBC reporting says the discount retailer Poundstretcher is on the brink of administration, with a limited period of breathing room from creditors. The focus is on efforts to find a new owner and the immediate consequences for the retailer’s future. For shoppers and suppliers, this kind of timeline uncertainty can affect pricing, availability, and contractual stability in the retail supply chain.",
+      "category": "Business",
+      "url": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "title": "How raising cows taught city school kids about their food",
+      "summary": "A BBC video reports on how city school teenagers raised calves and then took them to the abattoir, learning about their food through direct experience. The project illustrates a hands-on approach to understanding agriculture and food systems. Beyond education, the account underscores how bringing distant supply chains into lived experience can shape perspectives about nutrition, animal welfare, and responsibility.",
+      "category": "Science",
+      "url": "https://www.bbc.co.uk/news/videos/cm0ee191835lo?at_medium=RSS&at_campaign=rss"
+    }
+  ],
+  "date_slug": "2026-12-30"
+}
