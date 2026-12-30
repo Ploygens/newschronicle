@@ -24,7 +24,7 @@ CATEGORY_SCENES = {
 }
 
 
-def fetch_live_headlines(limit_per_category: int = 3) -> list[dict]:
+def fetch_live_headlines(limit_per_category: int = 5) -> list[dict]:
     headlines = []
     headers = {"User-Agent": "NewsChronicleBot/1.0"}
 
@@ -75,11 +75,15 @@ def build_prompt(today_str: str, live_headlines: list[dict]) -> str:
         f'"why_it_matters": "3-4 sentences of original analytical perspective on the broader impact", '
         f'"editorial_note": "2 sentences offering a balanced takeaway for readers", '
         f'"url": "source url"}}, '
-        f'"briefs": ['
+       f'"briefs": ['
+        f'{{"title": "...", "summary": "3-4 informative sentences adding context", "category": "World", "url": "source url"}}, '
         f'{{"title": "...", "summary": "3-4 informative sentences adding context", "category": "Tech", "url": "source url"}}, '
         f'{{"title": "...", "summary": "3-4 informative sentences adding context", "category": "Business", "url": "source url"}}, '
-        f'{{"title": "...", "summary": "3-4 informative sentences adding context", "category": "Science", "url": "source url"}}'
+        f'{{"title": "...", "summary": "3-4 informative sentences adding context", "category": "Science", "url": "source url"}}, '
+        f'{{"title": "...", "summary": "3-4 informative sentences adding context", "category": "Tech", "url": "source url"}}, '
+        f'{{"title": "...", "summary": "3-4 informative sentences adding context", "category": "Business", "url": "source url"}}'
         f']}}\n\n'
+        f"Ensure you return EXACTLY 6 distinct briefings in addition to the lead_story (7 articles total). "
         f"Ensure the lead story body paragraphs are rich, well-written, original analysis (roughly 500-700 words total) "
         f"that strictly avoids inventing fake facts beyond the headlines below.\n\n"
         f"Real-time headlines:\n{headlines_text}"
