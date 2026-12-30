@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>NewsChronicle — Manual Article Formatter</title>
+  <style>
+    :root {
+      --paper: #f6f3ed;
+      --surface: #ffffff;
+      --ink: #141414;
+      --muted: #5a564f;
+      --rule: #d5cfc3;
+      --dark-bg: #141414;
+      --dark-ink: #f6f3ed;
+      --dark-muted: #b8b2a6;
+      --accent: #8b1e1e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      background: var(--paper);
+      border-left: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      min-height: 100vh;
+    }
+    .utility-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule);
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .masthead-wrap {
+      text-align: center;
+      padding: 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--ink);
+    }
+    .masthead {
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .sub {
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--rule);
+    }
+    .pane {
+      padding: 24px;
+    }
+    .pane-left {
+      border-right: 1px solid var(--rule);
+      background: var(--surface);
+    }
+    h2.pane-title {
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--ink);
+    }
+    .field { margin-bottom: 14px; }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-family: Arial, sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      font-family: Arial, sans-serif;
+      font-size: 0.88rem;
+      padding: 8px 10px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+    }
+    textarea {
+      font-family: Georgia, serif;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .btn {
+      font-family: Arial, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 9px 14px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--surface);
+      cursor: pointer;
+    }
+    .btn.outline {
+      background: transparent;
+      color: var(--ink);
+    }
+    .btn:hover { opacity: 0.82; }
+    .hint {
+      font-family: Arial, sans-serif;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    /* Preview styling matching NewsChronicle */
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 24px;
+    }
+    .kicker {
+      font-family: Arial, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .prev-headline {
+      font-size: 1.65rem;
+      line-height: 1.18;
+      margin-bottom: 8px;
+    }
+    .prev-deck {
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .prev-byline {
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .prev-body p { margin-bottom: 14px; font-size: 0.98rem; }
+    .prev-body p.dropcap::first-letter {
+      float: left;
+      font-size: 2.9rem;
+      line-height: 0.82;
+      padding: 5px 8px 2px 0;
+      font-weight: 700;
+    }
+    .dark-panel {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+    .dark-panel h3 {
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      border-bottom: 1px solid rgba(255,255,255,0.22);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .dark-panel ul { padding-left: 18px; }
+    .dark-panel li { color: var(--dark-muted); margin-bottom: 6px; font-size: 0.9rem; }
+    .framed-box {
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+    }
+    .framed-box h4 {
+      font-family: Arial, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+      .pane-left { border-right: none; border-bottom: 1px solid var(--rule); }
+      .field-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="utility-bar">
+      <span>Ploygen Global &bull; Studio</span>
+      <a href="index.html" style="text-decoration:none;font-weight:700;">&larr; Front Page</a>
+    </div>
+
+    <header class="masthead-wrap">
+      <a class="masthead" href="index.html">NewsChronicle</a>
+      <div class="sub">Manual Article Formatter &bull; Copy, Paste &amp; Export</div>
+    </header>
+
+    <div class="workspace">
+      <section class="pane pane-left">
+        <h2 class="pane-title">1. Paste Your Raw Article</h2>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="f-category">Category</label>
+            <select id="f-category">
+              <option value="World">World</option>
+              <option value="Tech">Tech</option>
+              <option value="Business">Business</option>
+              <option value="Science">Science</option>
+              <option value="Opinion">Opinion</option>
+              <option value="Explainer">Explainer</option>
+              <option value="Culture">Culture</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-date">Publish Date</label>
+            <input id="f-date" type="date" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-headline">Headline (optional — auto-detected from line 1 if blank)</label>
+          <input id="f-headline" type="text" placeholder="e.g. The Holiday Stock List: Building Wealth for the Future" />
+        </div>
+
+        <div class="field">
+          <label for="f-deck">Subheadline / Deck (optional)</label>
+          <input id="f-deck" type="text" placeholder="One-sentence analytical summary" />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="f-author">Byline</label>
+            <input id="f-author" type="text" value="Ploygen Editorial Desk" />
+          </div>
+          <div class="field">
+            <label for="f-source">Source URL (optional)</label>
+            <input id="f-source" type="url" placeholder="https://..." />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-image">Image URL (optional — https:// or assets/...)</label>
+          <input id="f-image" type="text" placeholder="https://... or assets/my-image.jpg" />
+        </div>
+
+        <div class="field">
+          <label for="f-raw">Raw Article Body (paste from any website, book, or AI)</label>
+          <textarea id="f-raw" rows="10" placeholder="Paste your text here. Separate paragraphs with a blank line. Bullet lines starting with - or • automatically become Key Takeaways."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="f-why">Why It Matters (optional)</label>
+          <textarea id="f-why" rows="2" placeholder="Leave blank to auto-leave out."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="f-note">Editorial Note (optional)</label>
+          <textarea id="f-note" rows="2" placeholder="Balanced closing takeaway or attribution note."></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn" id="btn-format">Auto-Format &amp; Preview</button>
+          <button type="button" class="btn outline" id="btn-dl-html">Download HTML</button>
+          <button type="button" class="btn outline" id="btn-dl-json">Download JSON</button>
+        </div>
+        <p class="hint">
+          Upload the downloaded <strong>HTML</strong> to <code>archive/</code> or replace <code>data/latest.json</code> with the downloaded <strong>JSON</strong> to publish it directly on your site.
+        </p>
+      </section>
+
+      <section class="pane">
+        <h2 class="pane-title">2. Live NewsChronicle Preview</h2>
+        <div id="preview" class="preview-card">
+          <p style="color:var(--muted);font-family:Arial,sans-serif;font-size:0.88rem;">
+            Paste your text on the left and click <strong>Auto-Format &amp; Preview</strong>.
+          </p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const dateInput = document.getElementById("f-date");
+    dateInput.value = new Date().toISOString().slice(0, 10);
+
+    function esc(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatDisplayDate(iso) {
+      if (!iso) return new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+      const d = new Date(iso + "T12:00:00Z");
+      return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+    }
+
+    function buildEdition() {
+      const category = document.getElementById("f-category").value;
+      const dateSlug = document.getElementById("f-date").value || new Date().toISOString().slice(0, 10);
+      const displayDate = formatDisplayDate(dateSlug);
+      const author = document.getElementById("f-author").value.trim() || "Ploygen Editorial Desk";
+      const sourceUrl = document.getElementById("f-source").value.trim();
+      const imageUrl = document.getElementById("f-image").value.trim();
+      const why = document.getElementById("f-why").value.trim();
+      const note = document.getElementById("f-note").value.trim();
+      const raw = document.getElementById("f-raw").value.replace(/\r\n/g, "\n").trim();
+
+      const blocks = raw.split(/\n{2,}/).map(b => b.trim()).filter(Boolean);
+      const takeaways = [];
+      const paragraphs = [];
+
+      blocks.forEach((block) => {
+        const lines = block.split("\n").map(l => l.trim()).filter(Boolean);
+        const allBullets = lines.length > 0 && lines.every(l => /^[-*•]\s+/.test(l));
+        if (allBullets) {
+          lines.forEach(l => takeaways.push(l.replace(/^[-*•]\s+/, "")));
+        } else {
+          paragraphs.push(lines.join(" "));
+        }
+      });
+
+      let headline = document.getElementById("f-headline").value.trim();
+      if (!headline && paragraphs.length) {
+        headline = paragraphs.shift();
+      }
+      let deck = document.getElementById("f-deck").value.trim();
+      if (!deck && paragraphs.length > 1 && paragraphs[0].length < 220) {
+        deck = paragraphs[0];
+      }
+
+      const wordCount = paragraphs.join(" ").split(/\s+/).filter(Boolean).length;
+      const readTime = `${Math.max(1, Math.round(wordCount / 220))} min read`;
+
+      return {
+        date: displayDate,
+        date_slug: dateSlug,
+        headline: headline || "Untitled Edition",
+        subheadline: deck,
+        lead_story: {
+          title: headline || "Untitled Edition",
+          category,
+          author,
+          read_time: readTime,
+          summary: deck || (paragraphs[0] || "").slice(0, 200),
+          image_url: imageUrl,
+          key_takeaways: takeaways,
+          body_paragraphs: paragraphs,
+          why_it_matters: why,
+          editorial_note: note,
+          url: sourceUrl
+        },
+        briefs: []
+      };
+    }
+
+    function renderPreview() {
+      const ed = buildEdition();
+      const lead = ed.lead_story;
+      const preview = document.getElementById("preview");
+      const safeImg = (lead.image_url.startsWith("https://") || lead.image_url.startsWith("assets/")) ? lead.image_url : "";
+
+      preview.innerHTML = `
+        <span class="kicker">${esc(lead.category)} &bull; ${esc(ed.date)}</span>
+        <h1 class="prev-headline">${esc(ed.headline)}</h1>
+        ${ed.subheadline ? `<p class="prev-deck">${esc(ed.subheadline)}</p>` : ""}
+        <div class="prev-byline">${esc(lead.author)} &bull; ${esc(lead.read_time)}</div>
+        ${safeImg ? `<img src="${esc(safeImg)}" alt="${esc(ed.headline)}" style="width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:16px;border:1px solid var(--rule);" onerror="this.style.display='none'" />` : ""}
+        ${lead.key_takeaways.length ? `
+          <div class="dark-panel">
+            <h3>Key Takeaways</h3>
+            <ul>${lead.key_takeaways.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+          </div>
+        ` : ""}
+        <div class="prev-body">
+          ${lead.body_paragraphs.map((p, i) => `<p class="${i === 0 ? "dropcap" : ""}">${esc(p)}</p>`).join("")}
+        </div>
+        ${lead.why_it_matters ? `<div class="framed-box"><h4>Why It Matters</h4><p>${esc(lead.why_it_matters)}</p></div>` : ""}
+        ${lead.editorial_note ? `<div class="framed-box"><h4>Editorial Note</h4><p><em>${esc(lead.editorial_note)}</em></p></div>` : ""}
+      `;
+    }
+
+    function downloadFile(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function buildStandaloneHtml(ed) {
+      const lead = ed.lead_story;
+      const safeImg = (lead.image_url.startsWith("https://") || lead.image_url.startsWith("assets/")) ? lead.image_url : "";
+      const imgTag = safeImg
+        ? `<img src="${esc(safeImg.startsWith("assets/") ? "../" + safeImg : safeImg)}" alt="${esc(ed.headline)}" style="width:100%;aspect-ratio:16/9;object-fit:cover;margin:16px 0;border:1px solid #d5cfc3;" onerror="this.style.display='none'" />`
+        : "";
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(ed.headline)} — NewsChronicle</title>
+  <meta name="description" content="${esc((lead.summary || ed.subheadline || ed.headline).slice(0, 160))}" />
+  <style>
+    body { font-family: Georgia, serif; background: #f6f3ed; color: #141414; line-height: 1.72; margin: 0; padding: 20px 14px; }
+    article { max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid #d5cfc3; padding: 32px; }
+    .top { text-align: center; border-bottom: 3px double #141414; padding-bottom: 14px; margin-bottom: 22px; }
+    .masthead { font-size: 2.4rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; color: #141414; }
+    .nav { font-family: Arial, sans-serif; font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 10px; }
+    .nav a { color: #141414; text-decoration: none; margin: 0 10px; font-weight: 700; }
+    .kicker { font-family: Arial, sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8b1e1e; }
+    h1 { font-size: 2rem; line-height: 1.18; margin: 8px 0; }
+    .meta { font-family: Arial, sans-serif; font-size: 0.76rem; color: #5a564f; text-transform: uppercase; border-bottom: 1px solid #d5cfc3; padding-bottom: 12px; margin-bottom: 18px; }
+    p { margin-bottom: 16px; }
+    p.dropcap::first-letter { float: left; font-size: 3.2rem; line-height: 0.82; padding: 6px 10px 2px 0; font-weight: 700; }
+    .dark { background: #141414; color: #f6f3ed; padding: 18px 20px; margin: 18px 0; }
+    .dark h2 { font-size: 1.1rem; font-weight: 400; margin-bottom: 8px; }
+    .box { border: 1px solid #d5cfc3; background: #f6f3ed; padding: 16px 18px; margin: 16px 0; }
+    footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid #d5cfc3; font-family: Arial, sans-serif; font-size: 0.78rem; text-align: center; }
+    footer a { color: #141414; margin: 0 8px; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <article>
+    <div class="top">
+      <a class="masthead" href="../index.html">NewsChronicle</a>
+      <div class="nav">
+        <a href="../index.html">Front Page</a>
+        <a href="../about.html">About</a>
+        <a href="../editorial-policy.html">Editorial Policy</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+    <span class="kicker">${esc(lead.category)} &bull; ${esc(ed.date)}</span>
+    <h1>${esc(ed.headline)}</h1>
+    ${ed.subheadline ? `<p><em>${esc(ed.subheadline)}</em></p>` : ""}
+    <div class="meta">${esc(lead.author)} &bull; ${esc(lead.read_time)}</div>
+    ${imgTag}
+    ${lead.key_takeaways.length ? `<div class="dark"><h2>Key Takeaways</h2><ul>${lead.key_takeaways.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
+    ${lead.body_paragraphs.map((p, i) => `<p class="${i === 0 ? "dropcap" : ""}">${esc(p)}</p>`).join("")}
+    ${lead.why_it_matters ? `<div class="box"><strong>Why It Matters:</strong> ${esc(lead.why_it_matters)}</div>` : ""}
+    ${lead.editorial_note ? `<div class="box"><em>Editorial Note: ${esc(lead.editorial_note)}</em></div>` : ""}
+    ${lead.url ? `<p><a href="${esc(lead.url)}" target="_blank" rel="noopener noreferrer" style="color:#8b1e1e;font-family:Arial,sans-serif;font-weight:700;font-size:0.82rem;text-transform:uppercase;">Verify Original Source &rarr;</a></p>` : ""}
+    <footer>
+      <a href="../about.html">About</a>
+      <a href="../editorial-policy.html">Editorial Policy</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../contact.html">Contact</a>
+    </footer>
+  </article>
+</body>
+</html>`;
+    }
+
+    document.getElementById("btn-format").addEventListener("click", renderPreview);
+    document.getElementById("btn-dl-json").addEventListener("click", () => {
+      const ed = buildEdition();
+      downloadFile(`${ed.date_slug}.json`, JSON.stringify(ed, null, 2), "application/json");
+    });
+    document.getElementById("btn-dl-html").addEventListener("click", () => {
+      const ed = buildEdition();
+      downloadFile(`${ed.date_slug}.html`, buildStandaloneHtml(ed), "text/html");
+    });
+  </script>
+</body>
+</html>
