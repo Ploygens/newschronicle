@@ -7,335 +7,542 @@
   <meta name="description" content="Independent daily briefings, deep analysis, and verified source links across World, Tech, Business, and Science." />
   <style>
     :root {
-      --bg: #f6f4ef;
-      --paper: #ffffff;
-      --ink: #161616;
-      --muted: #5c5952;
-      --rule: #d9d4c7;
+      --paper: #f6f3ed;
+      --surface: #ffffff;
+      --ink: #141414;
+      --muted: #5a564f;
+      --rule: #d5cfc3;
+      --dark-bg: #141414;
+      --dark-ink: #f6f3ed;
+      --dark-muted: #b8b2a6;
       --accent: #8b1e1e;
-      --tint: #f1eee6;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: Georgia, "Times New Roman", serif;
-      background: var(--bg);
+      background: var(--paper);
       color: var(--ink);
-      line-height: 1.75;
-      padding: 20px 14px 40px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
     }
-    .page {
-      max-width: 960px;
+
+    a { color: inherit; }
+
+    .shell {
+      max-width: 1220px;
       margin: 0 auto;
       background: var(--paper);
-      border: 1px solid var(--rule);
-      padding: 28px 34px 36px;
+      border-left: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      min-height: 100vh;
     }
-    .kicker-strip {
+
+    /* ── Top Utility Bar (The Art Newspaper style) ── */
+    .utility-bar {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      font-family: Arial, sans-serif;
+      gap: 12px;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--rule);
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 0.72rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--muted);
-      border-bottom: 1px solid var(--rule);
-      padding-bottom: 10px;
-      margin-bottom: 16px;
+      background: var(--surface);
     }
-    header {
-      text-align: center;
-      border-bottom: 3px double var(--ink);
-      padding-bottom: 16px;
-      margin-bottom: 18px;
-    }
-    .masthead {
-      font-size: 3rem;
-      letter-spacing: 0.03em;
-      font-weight: 700;
-      line-height: 1.05;
-    }
-    .sub-masthead {
-      font-family: Arial, sans-serif;
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-    .nav-bar {
+
+    .utility-left, .utility-right {
       display: flex;
+      align-items: center;
+      gap: 14px;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 18px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--rule);
+    }
+
+    .menu-toggle {
+      display: none;
       font-family: Arial, sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-    }
-    .nav-bar a {
+      padding: 5px 10px;
+      border: 1px solid var(--ink);
+      background: var(--surface);
       color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* ── Masthead ── */
+    .masthead-wrap {
+      text-align: center;
+      padding: 26px 20px 20px;
+      border-bottom: 1px solid var(--rule);
+      background: var(--surface);
+    }
+
+    .masthead {
+      font-size: clamp(2.3rem, 7vw, 5.2rem);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .masthead-sub {
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* ── Primary Navigation Strip ── */
+    .nav-strip {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--ink);
+      background: var(--surface);
+      font-family: Arial, sans-serif;
+      font-size: 0.73rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-strip a {
       text-decoration: none;
       font-weight: 600;
     }
-    .nav-bar a:hover { color: var(--accent); text-decoration: underline; }
-    .edition-controls {
+
+    .nav-strip a:hover { color: var(--accent); text-decoration: underline; }
+
+    /* ── Edition Controls (Date Picker + Filter) ── */
+    .controls-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: var(--tint);
-      border: 1px solid var(--rule);
-      padding: 10px 14px;
-      margin-bottom: 22px;
-      font-family: Arial, sans-serif;
-      font-size: 0.84rem;
-    }
-    .edition-controls select,
-    .edition-controls input {
-      font-family: Arial, sans-serif;
-      font-size: 0.84rem;
-      padding: 5px 9px;
-      border: 1px solid var(--rule);
-      background: var(--paper);
-      color: var(--ink);
-    }
-    .ad-slot {
-      margin: 20px 0 24px;
-      padding: 14px;
-      text-align: center;
-      font-family: Arial, sans-serif;
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #7c786e;
-      border: 1px dashed var(--rule);
-      background: #faf9f6;
-    }
-    .section-tag {
-      font-family: Arial, sans-serif;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 6px;
-      display: inline-block;
-    }
-    h1.headline {
-      font-size: 2.25rem;
-      line-height: 1.16;
-      margin-bottom: 10px;
-    }
-    .deck {
-      font-size: 1.15rem;
-      font-style: italic;
-      color: var(--muted);
-      padding-bottom: 16px;
-      margin-bottom: 22px;
+      padding: 12px 24px;
       border-bottom: 1px solid var(--rule);
-    }
-    .byline-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      font-family: Arial, sans-serif;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-    .lead-media {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      max-height: 440px;
-      object-fit: cover;
-      border: 1px solid var(--rule);
-      margin: 12px 0 20px;
-      display: none;
-      background: var(--tint);
-    }
-    .lead-media.is-loaded { display: block; }
-    .callout {
-      background: var(--tint);
-      border-left: 4px solid var(--accent);
-      padding: 16px 20px;
-      margin: 18px 0 22px;
-    }
-    .callout h3 {
-      font-family: Arial, sans-serif;
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-    .callout ul { padding-left: 18px; }
-    .callout li { margin-bottom: 6px; }
-    .story-body p { margin-bottom: 16px; font-size: 1.05rem; }
-    .story-body p.dropcap::first-letter {
-      float: left;
-      font-size: 3.2rem;
-      line-height: 0.85;
-      padding: 6px 10px 2px 0;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .two-col-value {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin: 22px 0;
-    }
-    .value-card {
-      border: 1px solid var(--rule);
-      background: #fcfbf8;
-      padding: 16px 18px;
-    }
-    .value-card h3 {
-      font-family: Arial, sans-serif;
-      font-size: 0.8rem;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      color: var(--ink);
-    }
-    .editorial-note {
-      font-style: italic;
-      color: var(--muted);
-      border-top: 1px solid var(--rule);
-      padding-top: 14px;
-      margin-top: 16px;
-      font-size: 0.96rem;
-    }
-    .share-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--rule);
-      font-family: Arial, sans-serif;
-      font-size: 0.8rem;
-    }
-    .share-btn, .source-link {
-      display: inline-block;
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 700;
-      background: none;
-      border: 1px solid var(--rule);
-      padding: 5px 10px;
-      cursor: pointer;
+      background: var(--paper);
       font-family: Arial, sans-serif;
       font-size: 0.78rem;
     }
-    .share-btn:hover, .source-link:hover {
-      background: var(--tint);
-      text-decoration: underline;
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    .briefs-heading {
-      font-family: Arial, sans-serif;
-      font-size: 0.86rem;
-      letter-spacing: 0.12em;
+
+    .control-group label {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      margin: 28px 0 14px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--ink);
+      color: var(--muted);
+      font-weight: 700;
     }
+
+    .controls-bar input[type="date"],
+    .controls-bar input[type="search"] {
+      font-family: Arial, sans-serif;
+      font-size: 0.82rem;
+      padding: 6px 10px;
+      border: 1px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .btn-flat {
+      font-family: Arial, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 7px 12px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--surface);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-flat.outline {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn-flat:hover { opacity: 0.82; }
+
+    /* ── Editorial Grid (Desktop 12-col mix) ── */
+    .ad-slot {
+      margin: 18px 24px;
+      padding: 12px;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px dashed var(--rule);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .lead-main {
+      padding: 28px 28px 32px;
+      border-right: 1px solid var(--rule);
+    }
+
+    .lead-side {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: var(--surface);
+    }
+
+    .kicker {
+      font-family: Arial, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    h1.headline {
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .deck {
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .byline {
+      font-family: Arial, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .lead-media {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: 1px solid var(--rule);
+      margin-bottom: 20px;
+      display: none;
+      background: #e9e4da;
+    }
+
+    .lead-media.is-loaded { display: block; }
+
+    .article-body p {
+      margin-bottom: 16px;
+      font-size: 1.03rem;
+    }
+
+    .article-body p.dropcap::first-letter {
+      float: left;
+      font-size: 3.4rem;
+      line-height: 0.82;
+      padding: 6px 10px 2px 0;
+      font-weight: 700;
+    }
+
+    /* ── Wordsmith-style Dark Feature Card ── */
+    .dark-panel {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      padding: 22px 22px 24px;
+    }
+
+    .dark-panel h2 {
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .dark-panel ul { padding-left: 18px; }
+    .dark-panel li {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      color: var(--dark-muted);
+    }
+
+    .framed-box {
+      border: 1px solid var(--rule);
+      padding: 18px 20px;
+      background: var(--paper);
+    }
+
+    .framed-box h3 {
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .framed-box p, .framed-box li {
+      font-size: 0.94rem;
+      margin-bottom: 8px;
+    }
+
+    .framed-box ul { padding-left: 16px; }
+
+    .share-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* ── Multi-Column Briefings Grid (The Art Newspaper style) ── */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 22px 24px 12px;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .section-header h2 {
+      font-family: Arial, sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .section-header span {
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
     .briefs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--rule);
     }
+
     .brief-card {
-      border-top: 2px solid var(--ink);
-      padding-top: 12px;
+      padding: 22px 24px;
+      border-right: 1px solid var(--rule);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      background: var(--surface);
     }
-    .brief-card h3 { font-size: 1.12rem; line-height: 1.3; margin-bottom: 8px; }
-    .brief-card .source-link { border: none; padding: 0; margin-top: 10px; }
-    footer {
-      margin-top: 34px;
-      padding-top: 16px;
-      border-top: 3px double var(--ink);
-      text-align: center;
-      font-family: Arial, sans-serif;
-      font-size: 0.82rem;
+
+    .brief-card:last-child { border-right: none; }
+
+    .brief-card h3 {
+      font-size: 1.18rem;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .brief-card p {
+      font-size: 0.95rem;
       color: var(--muted);
+      margin-bottom: 14px;
     }
-    .footer-links { margin-bottom: 8px; }
-    .footer-links a {
-      color: var(--ink);
-      text-decoration: none;
-      margin: 0 10px;
+
+    .source-link {
+      font-family: Arial, sans-serif;
+      font-size: 0.74rem;
       font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
     }
-    .footer-links a:hover { color: var(--accent); text-decoration: underline; }
-    .status { text-align: center; padding: 36px 0; color: var(--muted); font-family: Arial, sans-serif; }
+
+    .source-link:hover { text-decoration: underline; }
+
+    .status {
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 0.9rem;
+    }
+
+    /* ── Dark Editorial Footer (The Art Newspaper style) ── */
+    footer {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      padding: 28px 24px;
+      font-family: Arial, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .footer-links a {
+      color: var(--dark-ink);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover { text-decoration: underline; }
+
+    .footer-right {
+      text-align: right;
+      color: var(--dark-muted);
+    }
+
+    /* ── Responsive Breakpoints (Tablet & Mobile) ── */
+    @media (max-width: 960px) {
+      .lead-grid { grid-template-columns: 1fr; }
+      .lead-main { border-right: none; border-bottom: 1px solid var(--rule); }
+      .briefs-grid { grid-template-columns: repeat(2, 1fr); }
+      .brief-card { border-bottom: 1px solid var(--rule); }
+      .footer-grid { grid-template-columns: 1fr; text-align: center; }
+      .footer-right { text-align: center; }
+    }
+
+    @media (max-width: 640px) {
+      .utility-bar { padding: 10px 16px; }
+      .menu-toggle { display: inline-block; }
+      .nav-strip {
+        display: none;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+      }
+      .nav-strip.open { display: flex; }
+      .controls-bar { padding: 12px 16px; }
+      .lead-main, .lead-side, .brief-card { padding: 20px 16px; }
+      .briefs-grid { grid-template-columns: 1fr; }
+      .brief-card { border-right: none; }
+      .ad-slot { margin: 14px 16px; }
+    }
   </style>
 </head>
 <body>
-  <div class="page">
-    <div class="kicker-strip">
-      <span>Daily Digital Edition</span>
-      <span id="edition-date">Loading Edition…</span>
-      <span>Ploygen Global</span>
+  <div class="shell">
+    <!-- Top Utility Bar -->
+    <div class="utility-bar">
+      <div class="utility-left">
+        <span>Ploygen Global</span>
+        <span id="edition-date">Loading Edition…</span>
+      </div>
+      <div class="utility-right">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false">Menu ☰</button>
+        <a id="static-archive-link" href="archive/2026-12-29.html" style="text-decoration:none;font-weight:700;">Print View</a>
+      </div>
     </div>
 
-    <header>
-      <div class="masthead">NewsChronicle</div>
-      <div class="sub-masthead">Independent Briefings &bull; Verified Sources &bull; Contextual Analysis</div>
-      <nav class="nav-bar" aria-label="Primary">
-        <a href="index.html">Front Page</a>
-        <a href="#lead-section">Lead Analysis</a>
-        <a href="#briefs-section">Briefings</a>
-        <a id="static-archive-link" href="archive/2026-12-29.html">Print/Archive View</a>
-        <a href="about.html">About</a>
-      </nav>
+    <!-- Masthead -->
+    <header class="masthead-wrap">
+      <a class="masthead" href="index.html">NewsChronicle</a>
+      <div class="masthead-sub">Independent Briefings &bull; Verified Sources &bull; Contextual Analysis</div>
     </header>
 
-    <div class="edition-controls">
-      <div id="archive-bar" style="display:none;">
-        <label for="edition-select"><strong>Edition:</strong></label>
-        <select id="edition-select"></select>
+    <!-- Primary Navigation -->
+    <nav class="nav-strip" id="nav-strip" aria-label="Primary">
+      <a href="index.html">Front Page</a>
+      <a href="#lead-section">Lead Analysis</a>
+      <a href="#briefs-section">Global Briefings</a>
+      <a href="about.html">About</a>
+      <a href="editorial-policy.html">Editorial Policy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <!-- Controls: Day/Month/Year Picker + Search -->
+    <div class="controls-bar">
+      <div class="control-group">
+        <label for="edition-date-picker">Edition Date:</label>
+        <input id="edition-date-picker" type="date" />
+        <button id="edition-go-btn" type="button" class="btn-flat">Read</button>
+        <span id="edition-picker-msg" style="color:var(--accent);font-size:0.74rem;"></span>
       </div>
-      <div>
-        <label for="brief-filter"><strong>Filter briefings:</strong></label>
-        <input id="brief-filter" type="search" placeholder="Topic or keyword…" />
+      <div class="control-group">
+        <label for="brief-filter">Search:</label>
+        <input id="brief-filter" type="search" placeholder="Filter briefings…" />
       </div>
     </div>
 
-    <div class="ad-slot" id="ad-top">Advertisement</div>
+    <div class="ad-slot">Advertisement</div>
 
     <main id="content">
       <div class="status">Loading today's edition…</div>
     </main>
 
-    <div class="ad-slot" id="ad-bottom">Advertisement</div>
+    <div class="ad-slot">Advertisement</div>
 
     <footer>
-      <div class="footer-links">
-        <a href="index.html">Front Page</a>
-        <a href="about.html">About Us</a>
-        <a href="editorial-policy.html">Editorial Policy</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="contact.html">Contact</a>
+      <div class="footer-grid">
+        <div>NewsChronicle &bull; blog.ploygen.com</div>
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="editorial-policy.html">Editorial Policy</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-right">&copy; 2026 Ploygen Publishing Network</div>
       </div>
-      <div>&copy; 2026 NewsChronicle (blog.ploygen.com). Part of the Ploygen publishing network.</div>
     </footer>
   </div>
 
   <script>
     let currentData = null;
+    let archiveMap = {};
 
     function escapeHtml(value) {
       return String(value ?? "")
@@ -345,20 +552,17 @@
         .replace(/"/g, "&quot;");
     }
 
-    function safeHttpsUrl(url) {
+    function safeImageUrl(url) {
+      if (typeof url !== "string") return "";
+      const trimmed = url.trim();
+      if (trimmed.startsWith("https://") || trimmed.startsWith("assets/")) return trimmed;
+      return "";
+    }
+
+    function safeExternalUrl(url) {
       if (typeof url !== "string") return "";
       const trimmed = url.trim();
       return trimmed.startsWith("https://") ? trimmed : "";
-    }
-
-    function buildWatchList(lead) {
-      const items = [];
-      if (lead.url) items.push("Cross-check primary coverage via the linked source before sharing.");
-      if (Array.isArray(lead.key_takeaways) && lead.key_takeaways.length) {
-        items.push("Track whether official policy or funding text confirms the top takeaway.");
-      }
-      items.push("Watch for follow-up market, regulatory, or diplomatic reactions over the next 48 hours.");
-      return items;
     }
 
     function renderEdition(data, filterText = "") {
@@ -373,13 +577,12 @@
         staticLink.href = `archive/${encodeURIComponent(data.date_slug)}.html`;
       }
 
-      const safeImg = safeHttpsUrl(lead.image_url);
-      const safeLeadUrl = safeHttpsUrl(lead.url);
+      const imgSrc = safeImageUrl(lead.image_url);
+      const leadUrl = safeExternalUrl(lead.url);
       const takeaways = Array.isArray(lead.key_takeaways) ? lead.key_takeaways : [];
       const paragraphs = Array.isArray(lead.body_paragraphs) && lead.body_paragraphs.length
         ? lead.body_paragraphs
         : (lead.summary ? [lead.summary] : []);
-      const watchList = buildWatchList(lead);
 
       const q = filterText.trim().toLowerCase();
       const briefs = (data.briefs || []).filter((b) => {
@@ -387,80 +590,80 @@
         return `${b.category || ""} ${b.title || ""} ${b.summary || ""}`.toLowerCase().includes(q);
       });
 
-      const briefsHtml = briefs.map((b) => {
-        const bUrl = safeHttpsUrl(b.url);
-        return `
-          <article class="brief-card">
-            <div>
-              <span class="section-tag">${escapeHtml(b.category || "News")}</span>
-              <h3>${escapeHtml(b.title || "")}</h3>
-              <p>${escapeHtml(b.summary || "")}</p>
-            </div>
-            ${bUrl ? `<a class="source-link" href="${escapeHtml(bUrl)}" target="_blank" rel="noopener noreferrer">Read source &rarr;</a>` : ""}
-          </article>
-        `;
-      }).join("");
-
       const shareUrl = encodeURIComponent(window.location.href);
       const shareText = encodeURIComponent(data.headline || "NewsChronicle Edition");
 
       contentEl.innerHTML = `
-        <h1 class="headline">${escapeHtml(data.headline || "")}</h1>
-        <p class="deck">${escapeHtml(data.subheadline || "")}</p>
+        <section id="lead-section" class="lead-grid">
+          <article class="lead-main">
+            <span class="kicker">${escapeHtml(lead.category || "Lead Analysis")}</span>
+            <h1 class="headline">${escapeHtml(data.headline || "")}</h1>
+            <p class="deck">${escapeHtml(data.subheadline || "")}</p>
+            <div class="byline">${escapeHtml(lead.author || "NewsChronicle Editorial Desk")} &bull; ${escapeHtml(lead.read_time || "4 min read")}</div>
 
-        <section id="lead-section">
-          <span class="section-tag">${escapeHtml(lead.category || "Lead Analysis")}</span>
-          <div class="byline-row">
-            <span><strong>${escapeHtml(lead.title || "")}</strong></span>
-            <span>${escapeHtml(lead.author || "NewsChronicle Editorial Desk")} &bull; ${escapeHtml(lead.read_time || "4 min read")}</span>
-          </div>
+            ${imgSrc ? `<img id="lead-img" class="lead-media" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(lead.title || "Editorial illustration")}" loading="lazy" />` : ""}
 
-          ${safeImg ? `<img id="lead-img" class="lead-media" src="${escapeHtml(safeImg)}" alt="${escapeHtml(lead.title || "Editorial illustration")}" loading="lazy" />` : ""}
-
-          ${takeaways.length ? `
-            <div class="callout">
-              <h3>Key Takeaways</h3>
-              <ul>${takeaways.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+            <div class="article-body">
+              ${paragraphs.map((p, idx) => `<p class="${idx === 0 ? "dropcap" : ""}">${escapeHtml(p)}</p>`).join("")}
             </div>
-          ` : ""}
 
-          <div class="story-body">
-            ${paragraphs.map((p, idx) => `<p class="${idx === 0 ? "dropcap" : ""}">${escapeHtml(p)}</p>`).join("")}
-          </div>
+            <div class="share-row">
+              ${leadUrl ? `<a class="btn-flat" href="${escapeHtml(leadUrl)}" target="_blank" rel="noopener noreferrer">Verify Source &rarr;</a>` : ""}
+              <button type="button" class="btn-flat outline" id="copy-link-btn">Copy Link</button>
+              <a class="btn-flat outline" href="https://wa.me/?text=${shareText}%20${shareUrl}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="btn-flat outline" href="https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}" target="_blank" rel="noopener noreferrer">Post on X</a>
+            </div>
+          </article>
 
-          <div class="two-col-value">
+          <aside class="lead-side">
+            ${takeaways.length ? `
+              <div class="dark-panel">
+                <h2>Key Takeaways</h2>
+                <ul>${takeaways.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+              </div>
+            ` : ""}
+
             ${lead.why_it_matters ? `
-              <div class="value-card">
+              <div class="framed-box">
                 <h3>Why It Matters</h3>
                 <p>${escapeHtml(lead.why_it_matters)}</p>
               </div>
             ` : ""}
-            <div class="value-card">
-              <h3>What to Watch Next</h3>
-              <ul>${watchList.map((w) => `<li style="margin-left:16px;margin-bottom:6px;">${escapeHtml(w)}</li>`).join("")}</ul>
-            </div>
-          </div>
 
-          ${lead.editorial_note ? `<p class="editorial-note"><strong>Editorial Note:</strong> ${escapeHtml(lead.editorial_note)}</p>` : ""}
-
-          <div class="share-bar">
-            ${safeLeadUrl ? `<a class="source-link" href="${escapeHtml(safeLeadUrl)}" target="_blank" rel="noopener noreferrer">Verify original source &rarr;</a>` : ""}
-            <button type="button" class="share-btn" id="copy-link-btn">Copy Link</button>
-            <a class="share-btn" href="https://wa.me/?text=${shareText}%20${shareUrl}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <a class="share-btn" href="https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}" target="_blank" rel="noopener noreferrer">Post on X</a>
-          </div>
+            ${lead.editorial_note ? `
+              <div class="framed-box">
+                <h3>Editorial Note</h3>
+                <p><em>${escapeHtml(lead.editorial_note)}</em></p>
+              </div>
+            ` : ""}
+          </aside>
         </section>
 
-        <div id="briefs-section" class="briefs-heading">Global Briefings (${briefs.length})</div>
+        <div id="briefs-section" class="section-header">
+          <h2>Global Briefings</h2>
+          <span>${briefs.length} Dispatches</span>
+        </div>
+
         <section class="briefs-grid">
-          ${briefsHtml || `<div class="status">No briefings match "${escapeHtml(filterText)}".</div>`}
+          ${briefs.length ? briefs.map((b) => {
+            const bUrl = safeExternalUrl(b.url);
+            return `
+              <article class="brief-card">
+                <div>
+                  <span class="kicker">${escapeHtml(b.category || "News")}</span>
+                  <h3>${escapeHtml(b.title || "")}</h3>
+                  <p>${escapeHtml(b.summary || "")}</p>
+                </div>
+                ${bUrl ? `<a class="source-link" href="${escapeHtml(bUrl)}" target="_blank" rel="noopener noreferrer">Read source &rarr;</a>` : ""}
+              </article>
+            `;
+          }).join("") : `<div class="status" style="grid-column:1/-1;">No briefings match "${escapeHtml(filterText)}".</div>`}
         </section>
       `;
 
       const imgEl = document.getElementById("lead-img");
       if (imgEl) {
         imgEl.addEventListener("load", () => {
-          // Reject tiny/blank error images if natural dimensions are missing
           if (imgEl.naturalWidth >= 400) imgEl.classList.add("is-loaded");
         });
         imgEl.addEventListener("error", () => imgEl.remove());
@@ -483,7 +686,7 @@
       const contentEl = document.getElementById("content");
       try {
         const res = await fetch(`${path}?t=${Date.now()}`);
-        if (!res.ok) throw new Error("Edition missing");
+        if (!res.ok) throw new Error("Edition not found");
         const data = await res.json();
         const filterVal = document.getElementById("brief-filter")?.value || "";
         renderEdition(data, filterVal);
@@ -493,24 +696,48 @@
     }
 
     async function loadArchiveMenu() {
-      const bar = document.getElementById("archive-bar");
-      const select = document.getElementById("edition-select");
+      const picker = document.getElementById("edition-date-picker");
+      const goBtn = document.getElementById("edition-go-btn");
+      const msgEl = document.getElementById("edition-picker-msg");
       try {
         const res = await fetch(`data/archive.json?t=${Date.now()}`);
         if (!res.ok) return;
         const list = await res.json();
         if (!Array.isArray(list) || !list.length) return;
 
-        select.innerHTML = list
-          .map((item) => `<option value="${escapeHtml(item.file)}">${escapeHtml(item.label)} — ${escapeHtml(item.date)}</option>`)
-          .join("");
-        select.addEventListener("change", (e) => loadEdition(e.target.value));
-        bar.style.display = "block";
+        list.forEach((item) => {
+          if (item.date && item.file) archiveMap[item.date] = item.file;
+        });
+
+        const dates = list.map((item) => item.date).filter(Boolean).sort();
+        picker.min = dates[0];
+        picker.max = dates[dates.length - 1];
+        picker.value = dates[dates.length - 1];
+
+        const openSelected = () => {
+          const selected = picker.value;
+          if (archiveMap[selected]) {
+            msgEl.textContent = "";
+            loadEdition(archiveMap[selected]);
+          } else {
+            msgEl.textContent = `No edition for ${selected}.`;
+          }
+        };
+
+        goBtn.addEventListener("click", openSelected);
+        picker.addEventListener("change", openSelected);
       } catch (_) {}
     }
 
     document.getElementById("brief-filter").addEventListener("input", (e) => {
       if (currentData) renderEdition(currentData, e.target.value);
+    });
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navStrip = document.getElementById("nav-strip");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navStrip.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
     loadEdition();
