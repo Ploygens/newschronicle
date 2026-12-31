@@ -1,0 +1,67 @@
+{
+  "date": "December 31, 2026",
+  "headline": "Avalanche in Kashmir leaves at least 31 dead and dozens missing as rescue teams race the clock",
+  "subheadline": "With searches still under way into the New Year, the disaster underscores how remote terrain and limited access can turn sudden weather hazards into mass-casualty emergencies.",
+  "lead_story": {
+    "title": "Avalanche buries Kashmir village; rescuers continue searching for missing residents",
+    "category": "World",
+    "author": "NewsChronicle Editorial Desk",
+    "read_time": "4 min read",
+    "summary": "A major avalanche has buried a remote village in Kashmir, with at least 31 deaths reported and dozens still missing. Search and rescue operations are continuing as responders work under difficult conditions in the aftermath.",
+    "image_prompt": "Nightfall over a snowy mountain valley, searchlights cutting through falling powder, rescue workers in reflective gear probing with poles near collapsed debris, distant rooftops barely visible.",
+    "key_takeaways": [
+      "At least 31 people have been reported dead and dozens remain missing after the avalanche buried a Kashmir village.",
+      "Search and rescue operations are continuing, indicating that recovery and identification may extend beyond the holiday period.",
+      "Remote terrain and hazardous conditions are likely to slow access, complicating efforts to locate survivors quickly."
+    ],
+    "body_paragraphs": [
+      "A massive avalanche struck a remote valley in Kashmir and has buried a village, leaving at least 31 people dead, while dozens are still missing. The BBC report says search and rescue operations are continuing, which is a crucial detail: it suggests that the immediate emergency response is transitioning, but far from finishing, as crews persist in locating those who may still be trapped or buried under unstable snow and debris.",
+      "The tragedy also highlights a recurring pattern in mountain disasters: the same features that make alpine regions livable—steep slopes, snow cover, and communities tucked between ridgelines—can sharply increase risk during unstable conditions. When an avalanche hits, its impacts are not only physical but logistical. Access routes can be cut off, debris can shift repeatedly, and rescuers may have to balance speed with safety as they move across areas that remain unpredictable after the initial slide.",
+      "For citizens and local authorities, the immediate implication is that the holiday calendar may offer little relief from the demands of an extended search operation. In disasters like this, families need clear updates, while officials must coordinate manpower, equipment, and communication channels long enough to convert “missing” into verified outcomes. For responders, every hour affects survival odds and also affects how quickly authorities can establish an accurate picture of who is unaccounted for—an essential step for both humanitarian support and any subsequent public planning.",
+      "As the date turns toward New Year’s, what to watch next is whether search teams can expand the effective area of coverage without further endangering themselves, and whether casualty figures are revised as new information emerges. The continuation of rescue work implies ongoing field operations; the next signals for readers will be updates on confirmed identities and on the locations where crews are still finding signs of life or evidence of survivors. Alongside that, longer-term attention should shift to how communities in avalanche-prone areas assess risk and prepare for rapid response when weather and snow conditions destabilize."
+    ],
+    "why_it_matters": "This avalanche is a reminder that sudden natural hazards can overwhelm small, remote communities where help may arrive slowly and conditions can keep worsening even after the first reports. The persistence of search operations suggests that the disaster’s human toll will likely be measured over days, not hours, with major uncertainty for families until locations are fully cleared and information is confirmed. In turn, such events shape public expectations of emergency readiness: how quickly routes can be reached, how effectively responders can work in hazardous debris fields, and how transparently authorities can communicate as new findings replace early estimates.",
+    "editorial_note": "Our focus remains on the people affected and the work of those searching for the missing. Readers should watch for verified updates as operations continue, while remembering that safety conditions and access often dictate how fast answers can be delivered.",
+    "url": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
+    "image_url": "assets/lead-2026-12-31.jpg"
+  },
+  "briefs": [
+    {
+      "title": "Iran issues warning amid reports Trump weighing major US strikes",
+      "summary": "Iran has warned it is “locked and loaded,” as reporting says Donald Trump is considering major US strikes following deliberations at a meeting on Wednesday. The same coverage notes oil prices have jumped by more than 6% on the speculation. The key immediate takeaway for markets is that even unconfirmed or conditional security assessments can move risk expectations quickly, affecting energy prices before outcomes are known.",
+      "category": "World",
+      "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "title": "Prisoner swap and a fragile ceasefire hold into 1 January",
+      "summary": "Russia and Ukraine have swapped hundreds more prisoners as a New Year ceasefire appears to be holding. The reported truce is due to remain in place until the evening of 1 January, following deadly strikes from both sides. For observers, the practical question is whether the ceasefire’s timeline remains intact as 1 January approaches, since violations—if they occur—will likely determine the tone for the next phase of the conflict.",
+      "category": "World",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "title": "Cubans in Havana weigh whether US strikes will help or harm",
+      "summary": "People in Havana told the BBC they want lives to improve but are questioning whether US strikes will do so. The report points to uncertainty and anxiety in the wake of US airstrikes on Cuba. The wider context is that when political and security actions intensify, civilian perceptions can swing toward caution—shaping how residents interpret future changes in daily life and the prospects for stability.",
+      "category": "World",
+      "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "title": "US law bans Chinese cars from the American market",
+      "summary": "Donald Trump has signed legislation to ban Chinese cars from the US market. The measure is described as one of the biggest motor industry actions by Washington in decades, and it follows concerns about national security and jobs. The significance for industry is immediate: companies face altered supply strategies and compliance challenges, while consumers and investors will watch for ripple effects across pricing, competition, and manufacturing plans.",
+      "category": "Business",
+      "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "title": "Woolworths says cyber-attack cost it $647m",
+      "summary": "Australian supermarket giant Woolworths says a cyber-attack cost the company $647m. The retailer shut down its website earlier in the month after hackers gained access to its systems. Beyond immediate losses, the event underscores the operational vulnerability of large retail platforms and the likely pressure on firms to strengthen controls while restoring public trust after disruptions.",
+      "category": "Tech",
+      "url": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "title": "Google says Christmas hack involved stolen AI code",
+      "summary": "Google says cutting-edge AI code was stolen in a Christmas hack. The breach is presented as part of a broader wave of cyber-attacks that have been linked to the rise of advanced new AI systems. The immediate implication is that the security stakes for AI-related assets are rising, with both reputational impact and potential downstream consequences if proprietary methods or capabilities can be misused.",
+      "category": "Tech",
+      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss"
+    }
+  ],
+  "date_slug": "2026-12-31"
+}
